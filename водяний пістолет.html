@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Водяний електричний автомат на акумуляторі Superior бластер з автоматичним насосом</title>
+  <meta name="description" content="Водяний електричний автомат на акумуляторі Superior бластер з автоматичним насосом."/>
+  <link rel="icon" href="C:/Users/bohda/OneDrive/Робочий стіл/bandd/logo.jpg" /> <!-- Виправлено шлях до логотипа -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React + ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Babel for in-browser JSX transform -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      emailjs.init("VT_GLrU-TnV3ExVcl"); // ваш Public Key
+    })();
+  </script>
+
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useState, useRef } = React;
+
+    function LandingOrbigunM4A1(){
+      const [qty, setQty] = useState(1);
+      const price = 899; // нова ціна, грн
+      const oldPrice = 1199; // стара ціна, грн
+
+      const sliderPhotos = [
+        "images/1.jpg",
+        "images/2.jpg",
+        "images/3.jpg",
+        "images/4.jpg",
+        "images/5.jpg",
+        "images/6.jpg"
+      ];
+      // Logo with fallback formats
+        const logoCandidates = ["images/logo.jpg"];
+        const [logoIdx, setLogoIdx] = useState(0);
+        const logoSrc = logoCandidates[logoIdx];
+
+        const [idx, setIdx] = useState(0);
+        const videoRef = useRef(null);
+        useEffect(() => {
+          const t = setInterval(() => setIdx((i) => (i + 1) % sliderPhotos.length), 3500);
+          return () => clearInterval(t);
+        }, [sliderPhotos.length]);
+
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const form = new FormData(e.currentTarget);
+        const data = Object.fromEntries(form.entries());
+
+        emailjs.send("bandd_tech", "template_xeglko9", {
+          name: data.name,
+          phone: data.phone,
+          city: data.city,
+          branch: data.branch || "—",
+          payment: data.payment,
+          qty: qty,
+          note: data.note || "—",
+          total: price * qty
+        }).then(() => {
+          alert("✅ Дякуємо за замовлення! Ваші дані успішно відправлені.");
+        }).catch((err) => {
+          console.error("EmailJS error:", err);
+          alert("❌ Сталася помилка при відправці замовлення. Спробуйте ще раз.");
+        });
+      };
+
+      return (
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+          <div className="sticky top-0 z-30 backdrop-blur bg-white/80 border-b">
+            <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
+              <div className="flex items-center gap-[2px]">
+                <img src={logoSrc} alt="B&D" onError={() => setLogoIdx(i => Math.min(i + 1, logoCandidates.length - 1))} className="h-10 w-10 rounded-full object-contain bg-white border border-gray-200 shadow"/>
+                <span className="text-base md:text-lg font-semibold">Інтернет-магазин B&amp;D</span>
+                <span className="text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">Хіт продажів</span>
+          </div>
+              <a href="#order" className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-600 text-white font-medium shadow hover:bg-emerald-700 transition">
+                Замовити зараз
+              </a>
+        </div>
+      </div>
+
+          <header className="relative">
+            <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-4 py-4 md:py-8 items-center">
+              <div className="order-2 md:order-1">
+                <h1 className="text-2xl md:text-4xl font-extrabold leading-tight">
+                  Водяний електричний автомат на акумуляторі Superior бластер з автоматичним насосом
+                </h1>
+
+                <div className="mt-10 flex flex-wrap items-center gap-8">
+        <div>
+                    <div className="text-sm text-gray-500 line-through">{oldPrice} грн</div>
+                    <div className="text-3xl font-extrabold text-emerald-600">{price} грн</div>
+                    <div className="text-xs text-gray-500"></div> {/* прибрано "+ 10 000 орбізів у комплекті" */}
+                  </div>
+                  <a href="#order" className="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-semibold shadow hover:bg-emerald-700 transition">Оформити замовлення</a>
+                </div>
+
+                <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+                  <li className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>🎯</span> Дальність пострілу: 8-10 м</li>
+                  <li className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>🔋</span> Акумулятор: 500 мА·год</li>
+                  <li className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>⏰</span> Час роботи: до 60 хв</li>
+                  <li className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>⏳</span> Час заряджання: 2 год</li>
+                </ul>
+
+                <div className="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+                  <div className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>📄</span> Гарантія 14 днів</div>
+                  <div className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow"><span>💸</span> Післяплата у відділенні</div>
+                </div>
+              </div>
+
+              <div className="order-1 md:order-2 -mt-2 md:-mt-4">
+                <div className="bg-white rounded-3xl shadow border overflow-hidden">
+                  <div className="relative">
+                    <div className="aspect-square overflow-hidden">
+                      <div className="flex h-full w-full transition-transform duration-500" style={{ transform: `translateX(-${idx * 100}%)` }}>
+                        {sliderPhotos.map((src, i) => (
+                          <div key={i} className="min-w-full h-full">
+                            <img src={src} alt={`Фото ${i + 1}`} className="w-full h-full object-cover" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-2">
+                      {sliderPhotos.map((_, i) => (
+                        <button key={i} onClick={() => setIdx(i)} className={`h-2.5 w-2.5 rounded-full ${i === idx ? 'bg-gray-900' : 'bg-gray-300'} transition`} aria-label={`Перейти до фото ${i + 1}`} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section className="py-3">
+            <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-3 items-start">
+              {/* Нові характеристики */}
+              <div className="bg-white rounded-3xl shadow border p-5">
+                <h2 className="text-2xl md:text-3xl font-bold">Характеристики:</h2>
+                <ul className="mt-2 space-y-2 text-sm text-gray-700">
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Автоматичні постріли</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Акумулятор: літієва батарея 500 mAh</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Час активної роботи: до 60 хвилин</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Час заряджання: 2 години</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Дальність пострілу: 10-12 м</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Розмір: 43*4*15 см</span></li>
+                </ul>
+                <h3 className="text-2xl md:text-3xl font-bold">Комплектація:</h3>
+                <ul className="mt-2 space-y-2 text-sm text-gray-700">
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Водяний автомат</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Акумуляторна батарея 500 mAh</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>USB-кабель для заряджання</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Викрутка</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Інструкція</span></li>
+                  <li className="flex gap-2"><span className="text-emerald-600">✔</span><span>Пакування</span></li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-3xl shadow border p-5">
+                <h2 className="text-2xl md:text-3xl font-bold">Опис</h2>
+                <div className="mt-4 space-y-4 text-gray-700">
+                  <p>Водяний електричний автомат Superior – це сучасний бластер нового покоління, створений для захопливих ігор на свіжому повітрі. Завдяки вбудованому акумулятору та автоматичному насосу він повністю усуває необхідність ручного підкачування, що робить гру ще комфортнішою та динамічнішою.</p>
+                  <p>Автомат має стильний ергономічний дизайн із зручною рукояткою, завдяки чому його зручно тримати навіть під час тривалої гри. Корпус виготовлений із якісного та міцного пластику, який витримує активні ігри та удари. Легка вага дозволяє використовувати його як дітям, так і дорослим.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-10 bg-white" id="order">
+            <div className="max-w-3xl mx-auto px-4">
+              <div className="bg-white rounded-3xl shadow-lg border overflow-hidden">
+                <div className="p-6 md:p-8 border-b bg-gradient-to-br from-emerald-50 to-white">
+                  <h2 className="text-2xl md:text-3xl font-bold">Замовити Водяний автомат</h2>
+                  <p className="text-gray-600 mt-2">Залиште дані — ми передзвонимо для підтвердження.</p>
+                </div>
+
+                <form className="p-6 md:p-8 space-y-5" onSubmit={handleSubmit}>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label className="text-sm text-gray-600">Ваше прізвище та ім'я</label>
+                      <input name="name" required placeholder="Прізвище та ім'я" className="rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="text-sm text-gray-600">Телефон</label>
+                      <input name="phone" required placeholder="+380 ХХ ХХХ ХХ ХХ" pattern={"^\\+?380\\s?\\d{2}\\s?\\d{3}\\s?\\d{2}\\s?\\d{2}$"} className="rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                      <span className="text-xs text-gray-500">Формат: +380 ХХ ХХХ ХХ ХХ</span>
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="flex flex-col gap-1 md:col-span-2">
+                      <label className="text-sm text-gray-600">Місто (село), район та область</label>
+                      <input name="city" required placeholder="Ваше місто (село), район та область" className="rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="text-sm text-gray-600">Відділення Нової пошти </label>
+                      <input name="branch" placeholder="№ відділення або поштомату" className="rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-2">
+                      <span className="text-sm text-gray-600">Оплата</span>
+                      <label className="flex items-center gap-2"><input type="radio" name="payment" value="Післяплата" defaultChecked/><span>Післяплата</span></label>
+                      <label className="flex items-center gap-2"><input type="radio" name="payment" value="Оплата на карту"/><span>Повна оплата за реквізитами</span></label>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="text-sm text-gray-600">Кількість</label>
+                      <div className="flex items-center gap-2">
+                        <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2 rounded-xl border">−</button>
+                        <input readOnly value={qty} className="w-14 text-center rounded-xl border px-3 py-2" />
+                        <button type="button" onClick={() => setQty(qty + 1)} className="px-3 py-2 rounded-xl border">+</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label className="text-sm text-gray-600">Коментар до замовлення</label>
+                    <textarea name="note" rows={3} placeholder="Додаткові побажання" className="rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  </div>
+
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div className="text-2xl font-bold text-emerald-600">До сплати: {price * qty} грн</div>
+                    <button type="submit" className="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-semibold shadow hover:bg-emerald-700 transition">Підтвердити замовлення</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <footer className="py-8 bg-gray-900 text-gray-200">
+            <div className="max-w-6xl mx-auto px-4 text-sm flex flex-col md:flex-row gap-2 md:items-center md:justify-between">
+              <div>© {new Date().getFullYear()} Інтернет‑магазин • B&amp;D</div>
+              <div className="opacity-80">Виникли питання? Телефон: +380506200435</div>
+            </div>
+          </footer>
+
+          <a href="#order" className="fixed right-4 bottom-4 px-5 py-3 rounded-2xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-700 transition">Замовити зараз</a>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<LandingOrbigunM4A1 />);
+  </script>
+</body>
+</html>
